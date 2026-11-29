@@ -51,6 +51,8 @@ import {
 } from "@t3tools/shared/composerContextClipboard";
 import {
   createContext,
+  lazy,
+  Suspense,
   use,
   useEffect,
   useEffectEvent,
@@ -167,6 +169,7 @@ export interface ComposerPromptEditorHandle {
   focus: () => void;
   focusAt: (cursor: number) => void;
   focusAtEnd: () => void;
+  enterInsertMode?: () => void;
   pasteAtCodeBlockEnd: (clipboardData: DataTransfer) => boolean;
   readSelectionRange: () => { start: number; end: number };
   captureAttachmentInsertion: () => ComposerAttachmentInsertion | undefined;
@@ -176,6 +179,7 @@ export interface ComposerPromptEditorHandle {
     cursor: number;
     expandedCursor: number;
     contextIds: string[];
+    suppressSuggestions?: boolean;
   };
   isCaretOnVisualEdge: (edge: "start" | "end") => boolean;
 }
@@ -870,8 +874,32 @@ function replaceSkillChips(
   editor.view.dispatch(transaction);
 }
 
-export function ComposerPromptEditorTiptap(props: ComposerPromptEditorProps) {
+const ComposerPromptEditorVim = lazy(() => import("./ComposerPromptEditorVim"));
+
+export function ComposerPromptEditor({
+  vimMode,
+  ...props
+}: ComposerPromptEditorProps & { vimMode: boolean }) {
   const restoreFocusRef = useRef(false);
+  const tiptap = <ComposerPromptEditorTiptap {...props} focusOnRemountRef={restoreFocusRef} />;
+  if (!vimMode) return tiptap;
+  return (
+    <Suspense fallback={tiptap}>
+      <ComposerPromptEditorVim
+        key={JSON.stringify([props.draftKey, props.literalText])}
+        {...props}
+        restoreFocusRef={restoreFocusRef}
+      />
+    </Suspense>
+  );
+}
+
+export function ComposerPromptEditorTiptap({
+  focusOnRemountRef,
+  ...props
+}: ComposerPromptEditorProps & { focusOnRemountRef?: RefObject<boolean> }) {
+  const localFocusRef = useRef(false);
+  const restoreFocusRef = focusOnRemountRef ?? localFocusRef;
   const { onChange: onPromptChange } = props;
   const [selection, setSelection] = useState<{
     value: string;

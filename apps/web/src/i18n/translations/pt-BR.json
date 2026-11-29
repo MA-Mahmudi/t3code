@@ -13231,5 +13231,9 @@
   "9a0d4e2bbb72187d": "Para pegar um bloco, pressione Espaço ou Enter. Mova-o com as setas, solte-o com Espaço ou Enter e cancele com Esc.",
   "e4ed2fe1630d8098": "{item} está sobre {target}.",
   "b0fd34adb523d69c": "{item} solto em {target}.",
-  "f8dbc1bf18416476": "{item} voltou ao seu lugar."
+  "f8dbc1bf18416476": "{item} voltou ao seu lugar.",
+  "5ebcecf2239612d1": "Modo Vim",
+  "179bf675947005b4": "Edite a mensagem como código-fonte Markdown com os atalhos do Vim. Pressione i para digitar e Esc para voltar ao modo normal.",
+  "c4d2c90b3d8e5f72": "Restaurar o padrão do modo Vim",
+  "752f5f7d359f09f0": "composer vim motions modal editing markdown source keyboard"
 }

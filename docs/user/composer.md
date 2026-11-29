@@ -16,6 +16,12 @@ The composer renders Markdown live as you type and reveals raw markers when your
 - In lists/quotes, `Shift+Enter` continues (or exits on an empty line), and `Tab` / `Shift+Tab` indents or outdents.
 - In code blocks, `Enter` keeps indentation, `Tab` / `Shift+Tab` indents selected lines, and closing ` ``` ` + Enter (or two blank lines) exits the block.
 
+### Vim mode
+
+On web and desktop, turn on **Settings → Chat → Vim mode** to edit your draft as Markdown source. The composer starts in Normal mode. Press `i` to type and `Esc` to return to Normal mode. Your usual send shortcut applies in Insert mode; the send button works in either mode.
+
+Inline references appear as Markdown in Vim mode. Turn Vim mode off to use rich-text chips and their citation comment editor with the same draft.
+
 ## Attach files
 
 Attach up to **100 files** per message:

@@ -13239,5 +13239,9 @@
   "9a0d4e2bbb72187d": "Aby podnieść blok, naciśnij Spację lub Enter. Przesuwaj go strzałkami, upuść Spacją lub Enterem, a anuluj Escape.",
   "e4ed2fe1630d8098": "{item} jest nad {target}.",
   "b0fd34adb523d69c": "Upuszczono {item} na {target}.",
-  "f8dbc1bf18416476": "{item} wrócił na swoje miejsce."
+  "f8dbc1bf18416476": "{item} wrócił na swoje miejsce.",
+  "5ebcecf2239612d1": "Tryb Vim",
+  "179bf675947005b4": "Edytuj wiadomość w źródłowym Markdownie za pomocą skrótów Vima. Naciśnij i, aby pisać, a Esc, aby wrócić do trybu normalnego.",
+  "c4d2c90b3d8e5f72": "Przywróć domyślne ustawienie trybu Vim",
+  "752f5f7d359f09f0": "composer vim motions modal editing markdown source keyboard"
 }

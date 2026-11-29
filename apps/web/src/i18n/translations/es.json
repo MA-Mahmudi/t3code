@@ -13226,5 +13226,9 @@
   "9a0d4e2bbb72187d": "Para tomar un bloque, pulsa Espacio o Intro. Muévelo con las flechas, suéltalo con Espacio o Intro y cancela con Escape.",
   "e4ed2fe1630d8098": "{item} está sobre {target}.",
   "b0fd34adb523d69c": "{item} se soltó en {target}.",
-  "f8dbc1bf18416476": "{item} vuelve a su lugar."
+  "f8dbc1bf18416476": "{item} vuelve a su lugar.",
+  "5ebcecf2239612d1": "Modo Vim",
+  "179bf675947005b4": "Edita el mensaje como código fuente Markdown con los atajos de Vim. Pulsa i para escribir y Esc para volver al modo normal.",
+  "c4d2c90b3d8e5f72": "Restablecer el modo Vim",
+  "752f5f7d359f09f0": "composer vim motions modal editing markdown source keyboard"
 }

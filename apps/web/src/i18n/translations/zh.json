@@ -13245,5 +13245,9 @@
   "9a0d4e2bbb72187d": "要拿起区块，请按空格键或回车键。用方向键移动，按空格键或回车键放下，按 Esc 取消。",
   "e4ed2fe1630d8098": "{item} 位于 {target} 上方。",
   "b0fd34adb523d69c": "已将 {item} 放到 {target}。",
-  "f8dbc1bf18416476": "{item} 已回到原位。"
+  "f8dbc1bf18416476": "{item} 已回到原位。",
+  "5ebcecf2239612d1": "Vim 模式",
+  "179bf675947005b4": "使用 Vim 快捷键编辑 Markdown 格式的提示词源码。按 i 开始输入，按 Esc 返回普通模式。",
+  "c4d2c90b3d8e5f72": "将 Vim 模式重置为默认设置",
+  "752f5f7d359f09f0": "composer vim motions modal editing markdown source keyboard"
 }

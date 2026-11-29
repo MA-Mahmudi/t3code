@@ -13164,5 +13164,9 @@
   "9a0d4e2bbb72187d": "블록을 집으려면 Space 또는 Enter를 누르세요. 화살표 키로 옮기고, Space 또는 Enter로 놓고, Escape로 취소합니다.",
   "e4ed2fe1630d8098": "{item}이(가) {target} 위에 있습니다.",
   "b0fd34adb523d69c": "{item}을(를) {target}에 놓았습니다.",
-  "f8dbc1bf18416476": "{item}이(가) 원래 위치로 돌아왔습니다."
+  "f8dbc1bf18416476": "{item}이(가) 원래 위치로 돌아왔습니다.",
+  "5ebcecf2239612d1": "Vim 모드",
+  "179bf675947005b4": "Vim 키 바인딩을 사용해 프롬프트를 마크다운 원본으로 편집합니다. i 키를 눌러 입력하고 Esc 키를 눌러 일반 모드로 돌아갑니다.",
+  "c4d2c90b3d8e5f72": "Vim 모드를 기본값으로 재설정",
+  "752f5f7d359f09f0": "composer vim motions modal editing markdown source keyboard"
 }

@@ -21,7 +21,7 @@ To free a default shortcut, choose **Unassign** from its row menu (**Reset to de
 | Pick workspace mode         | `mod+shift+x`     | `mod+shift+l` reuses the previous worktree directly.               |
 | Pick Git branch             | `mod+shift+g`     |                                                                    |
 
-Configure whether `Enter` sends or requires `mod+Enter` in **Settings → Chat → Send shortcut** (`Shift+Enter` always inserts a newline).
+Configure whether `Enter` sends or requires `mod+Enter` in **Settings → Chat → Send shortcut**. `Shift+Enter` inserts a newline while typing. In [Vim Normal mode](./composer.md#vim-mode), `Enter` is a motion.
 
 In the model picker, use `Left`/`Shift+Tab` to move to the provider list, `Right` to return to search or move into effort levels, and `Up`/`Down`/`Enter` to select.
 

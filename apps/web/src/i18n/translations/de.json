@@ -13231,5 +13231,9 @@
   "9a0d4e2bbb72187d": "Drücke Leertaste oder Eingabe, um einen Block aufzunehmen. Verschiebe ihn mit den Pfeiltasten, lege ihn mit Leertaste oder Eingabe ab und brich mit Escape ab.",
   "e4ed2fe1630d8098": "{item} ist über {target}.",
   "b0fd34adb523d69c": "{item} bei {target} abgelegt.",
-  "f8dbc1bf18416476": "{item} ist wieder an seinem Platz."
+  "f8dbc1bf18416476": "{item} ist wieder an seinem Platz.",
+  "5ebcecf2239612d1": "Vim-Modus",
+  "179bf675947005b4": "Bearbeite die Eingabe als Markdown-Quelltext mit Vim-Tastenkürzeln. Drücke i zum Schreiben und Esc, um in den Normalmodus zurückzukehren.",
+  "c4d2c90b3d8e5f72": "Vim-Modus auf Standard zurücksetzen",
+  "752f5f7d359f09f0": "composer vim motions modal editing markdown source keyboard"
 }

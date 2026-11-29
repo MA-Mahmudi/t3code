@@ -197,6 +197,7 @@ export function resolveShortcutCommand(
   keybindings: ResolvedKeybindingsConfig,
   options?: ShortcutMatchOptions,
 ): KeybindingCommand | null {
+  if (isVimComposerKey(event)) return null;
   const platform = resolvePlatform(options);
   const context = resolveContext(options);
   if (options?.context?.editableFocus === undefined && typeof document !== "undefined") {
@@ -219,6 +220,23 @@ export function resolveShortcutCommand(
     return binding.command;
   }
   return null;
+}
+
+function isVimComposerKey(event: ShortcutEventLike): boolean {
+  if (
+    typeof Element === "undefined" ||
+    !(event.target instanceof Element) ||
+    !event.target.closest('[data-composer-vim-mode="true"][contenteditable="true"]')
+  )
+    return false;
+
+  if (event.metaKey || event.altKey) return false;
+  const normalMode = event.target.closest(".cm-vimMode") !== null;
+  if (!event.ctrlKey) return normalMode && event.key.length === 1;
+  if (event.shiftKey) return false;
+  // Capture-phase app shortcuts would otherwise take these chords before Vim sees them.
+  const chords = normalMode ? "[abcdefinopqruvwxy" : "[cdortuw";
+  return event.key.length === 1 && chords.includes(event.key);
 }
 
 export function resolveChatShortcutCommand(

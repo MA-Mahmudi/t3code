@@ -178,7 +178,7 @@ import {
 import {
   type ComposerCitationCommentRequest,
   type ComposerPromptEditorHandle,
-  ComposerPromptEditorTiptap as ComposerPromptEditor,
+  ComposerPromptEditor,
 } from "../ComposerPromptEditorTiptap";
 import {
   ComposerContextActionsContext,
@@ -341,7 +341,11 @@ export interface ChatComposerHandle {
   hasPendingAttachments: () => boolean;
   insertTextAtEnd: (
     text: string,
-    options?: { ensureLeadingBoundary?: boolean; clipboardPaste?: PastedComposerClipboard },
+    options?: {
+      ensureLeadingBoundary?: boolean;
+      clipboardPaste?: PastedComposerClipboard;
+      typeToFocus?: boolean;
+    },
   ) => boolean;
   pasteTextAtEnd: (
     clipboardData: DataTransfer,
@@ -1993,12 +1997,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
   };
   const applyPromptReplacementStable = useStableCallback(applyPromptReplacement);
 
-  const readComposerSnapshot = (): {
-    value: string;
-    cursor: number;
-    expandedCursor: number;
-    contextIds: string[];
-  } => {
+  const readComposerSnapshot = (): ReturnType<ComposerPromptEditorHandle["readSnapshot"]> => {
     const editorSnapshot = composerEditorRef.current?.readSnapshot();
     if (editorSnapshot) {
       return editorSnapshot;
@@ -2112,9 +2111,10 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     const snapshot = readComposerSnapshot();
     return {
       snapshot,
-      trigger: isLiteralPendingAnswer
-        ? null
-        : resolveComposerTrigger(detectComposerTrigger(snapshot.value, snapshot.expandedCursor)),
+      trigger:
+        isLiteralPendingAnswer || snapshot.suppressSuggestions
+          ? null
+          : resolveComposerTrigger(detectComposerTrigger(snapshot.value, snapshot.expandedCursor)),
     };
   };
 
@@ -2645,7 +2645,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       keybindings,
       getShortcutContext,
       sendShortcut: settings.sendShortcut,
-      composerRichTextEnabled: settings.composerRichTextEnabled,
+      composerRichTextEnabled: settings.composerRichTextEnabled && !settings.composerVimMode,
       routeKind,
       phase,
       canSteer,
@@ -2960,7 +2960,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
               sourceAnchor: options.citationCommentAnchor,
               insertedSpaces: { before: needsLeadingSpace, after: rangeEnd === cursor },
             },
-            focusEditorAfterReplace: false,
+            focusEditorAfterReplace: settings.composerVimMode,
           }
         : undefined,
     );
@@ -3030,6 +3030,9 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
   );
 
   const insertComposerTextAtEnd: ChatComposerHandle["insertTextAtEnd"] = (text, options) => {
+    if (options?.typeToFocus && canInsertComposerText && text) {
+      composerEditorRef.current?.enterInsertMode?.();
+    }
     const inserted = insertComposerText(text, "end", options);
     if (inserted && isComposerCollapsedMobile) {
       // Reveal the mobile editor before its focus frame.
@@ -4097,6 +4100,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                         : undefined
                     }
                     editorRef={composerEditorRef}
+                    vimMode={settings.composerVimMode}
                     richTextEnabled={settings.composerRichTextEnabled}
                     literalText={isLiteralPendingAnswer}
                     isPathQueryActive={isPathQueryActiveStable}

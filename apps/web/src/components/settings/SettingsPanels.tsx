@@ -588,6 +588,7 @@ export function useSettingsRestore(onRestored?: () => void) {
     ...(settings.composerRichTextEnabled !== DEFAULT_UNIFIED_SETTINGS.composerRichTextEnabled
       ? [gt("Rich text composer")]
       : []),
+    ...(settings.composerVimMode ? [gt("Vim mode")] : []),
     ...(settings.sendShortcut !== DEFAULT_UNIFIED_SETTINGS.sendShortcut
       ? [gt("Send shortcut")]
       : []),
@@ -727,6 +728,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       proactivePanelsEnabled: DEFAULT_UNIFIED_SETTINGS.proactivePanelsEnabled,
       showSkillsInSlashMenu: DEFAULT_UNIFIED_SETTINGS.showSkillsInSlashMenu,
       composerRichTextEnabled: DEFAULT_UNIFIED_SETTINGS.composerRichTextEnabled,
+      composerVimMode: DEFAULT_UNIFIED_SETTINGS.composerVimMode,
       sendShortcut: DEFAULT_UNIFIED_SETTINGS.sendShortcut,
       followUpBehavior: DEFAULT_UNIFIED_SETTINGS.followUpBehavior,
       sideThreadOpenTarget: DEFAULT_UNIFIED_SETTINGS.sideThreadOpenTarget,
@@ -1271,6 +1273,27 @@ export function ChatSettingsPanel() {
                 updateSettings({ composerRichTextEnabled: Boolean(checked) })
               }
               aria-label={gt("Rich text composer")}
+            />
+          }
+        />
+        <SettingsRow
+          {...setting("composer-vim-mode")}
+          description={gt(
+            "Edit the prompt as Markdown source with Vim keybindings. Press i to type and Esc to return to Normal mode.",
+          )}
+          resetAction={
+            settings.composerVimMode ? (
+              <SettingResetButton
+                ariaLabel={gt("Reset Vim mode to default")}
+                onClick={() => updateSettings({ composerVimMode: false })}
+              />
+            ) : null
+          }
+          control={
+            <Switch
+              checked={settings.composerVimMode}
+              onCheckedChange={(checked) => updateSettings({ composerVimMode: checked })}
+              aria-label={gt("Vim mode")}
             />
           }
         />

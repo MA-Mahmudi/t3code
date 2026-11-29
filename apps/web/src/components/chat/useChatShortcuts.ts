@@ -86,7 +86,7 @@ export function useChatShortcuts(input: ChatShortcutsInput) {
       !shortcutContext.terminalFocus &&
       !shortcutContext.modelPickerOpen &&
       shouldTypeToFocusComposer(event) &&
-      input.composerRef.current?.insertTextAtEnd(event.key) === true
+      input.composerRef.current?.insertTextAtEnd(event.key, { typeToFocus: true }) === true
     ) {
       event.preventDefault();
       event.stopPropagation();
